@@ -17,6 +17,34 @@
   margin-top: 2.5rem;
 }
 
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.gallery-controls__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid rgba(226, 187, 240, 0.4);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.gallery-controls__toggle:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.gallery-controls__toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .tabbed-panel__tabs {
   display: flex;
   gap: 0.5rem;
@@ -156,5 +184,21 @@
   .tabbed-panel__tabs {
     margin-inline: -1rem;
     padding-inline: 1rem;
+  }
+
+  .seccion__ScrollFotos--header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .gallery-controls {
+    width: 100%;
+    gap: 0.5rem;
+    justify-content: space-between;
+  }
+
+  .enlace-galeria {
+    text-align: right;
   }
 }

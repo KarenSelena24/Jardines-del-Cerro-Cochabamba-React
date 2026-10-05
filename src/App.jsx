@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import './styles/legacy/index.css'
 import './styles/legacy/A.habitaciones.css'
 import './styles/legacy/B-restaurante.css'
@@ -9,6 +9,7 @@ import {
   ActivitiesPage,
   BookingPage,
   HomePage,
+  NotFoundPage,
   RestaurantPage,
   RoomsPage,
 } from './pages.jsx'
@@ -28,25 +29,61 @@ const routes = {
 
 function getCurrentPath() {
   const baseUrl = import.meta.env.BASE_URL
-  const pathFromUrl = window.location.pathname.startsWith(baseUrl)
+  const hashPath = window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : ''
+  const pathname = window.location.pathname.startsWith(baseUrl)
     ? `/${window.location.pathname.slice(baseUrl.length)}`
     : window.location.pathname
 
-  return (window.location.hash.slice(1) || pathFromUrl).replace(/\/$/, '').toLowerCase() || '/'
+  return (hashPath || pathname).replace(/\/+$/, '').toLowerCase() || '/'
 }
 
 function App() {
   const [path, setPath] = useState(getCurrentPath)
-  const { component: Page, title } = routes[path] ?? routes['/']
+  const route = routes[path]
+  const Page = route?.component ?? NotFoundPage
+  const title = route?.title ?? 'Página no encontrada | Jardines del Cerro'
 
   useEffect(() => {
     document.title = title
   }, [title])
 
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [path])
+
   useEffect(() => {
     const updatePath = () => setPath(getCurrentPath())
+    const navigateInternally = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+      const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null
+      if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return
+
+      const url = new URL(anchor.href, window.location.href)
+      if (url.origin !== window.location.origin || !['http:', 'https:'].includes(url.protocol)) return
+      if (url.hash && !url.hash.startsWith('#/')) return
+
+      const targetPath = url.hash.startsWith('#/')
+        ? url.hash.slice(1)
+        : url.pathname.startsWith(import.meta.env.BASE_URL)
+          ? `/${url.pathname.slice(import.meta.env.BASE_URL.length)}`
+          : url.pathname
+      const normalizedTarget = targetPath.replace(/\/+$/, '').toLowerCase() || '/'
+      if (!url.hash.startsWith('#/') && !Object.hasOwn(routes, normalizedTarget)) return
+
+      event.preventDefault()
+      window.history.pushState(null, '', url.href)
+      updatePath()
+    }
+
     window.addEventListener('hashchange', updatePath)
-    return () => window.removeEventListener('hashchange', updatePath)
+    window.addEventListener('popstate', updatePath)
+    document.addEventListener('click', navigateInternally)
+    return () => {
+      window.removeEventListener('hashchange', updatePath)
+      window.removeEventListener('popstate', updatePath)
+      document.removeEventListener('click', navigateInternally)
+    }
   }, [])
 
   return <Page />

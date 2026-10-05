@@ -1,0 +1,1 @@
+export const HOTEL_CONTACT_EMAIL = 'reservas@jardinesdelcerro.com'

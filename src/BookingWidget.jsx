@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { HOTEL_CONTACT_EMAIL } from './data/contact.js'
 
 const serviceOptions = {
   hospedaje: {
@@ -62,20 +63,26 @@ export default function BookingWidget() {
   const [form, setForm] = useState(initialForm)
   const [submission, setSubmission] = useState('closed')
   const service = serviceOptions[form.servicio]
-
-  useEffect(() => {
-    if (submission !== 'sending') return undefined
-    const timeout = window.setTimeout(() => {
-      setSubmission('sent')
-      setForm(initialForm)
-    }, 2200)
-    return () => window.clearTimeout(timeout)
-  }, [submission])
+  const serviceLabels = {
+    hospedaje: 'Hospedaje y Habitaciones',
+    restaurante: 'Restaurante y Gastronomía',
+    piscina: 'Uso de Piscina y Jardines',
+    eventos: 'Eventos Privados',
+  }
+  const emailBody = [
+    `Nombre: ${form.nombre}`,
+    `Teléfono: ${form.celular}`,
+    `Correo: ${form.email}`,
+    `Servicio: ${serviceLabels[form.servicio] ?? ''}`,
+    `Personas: ${form.personas}`,
+    `Horario: ${form.horario}`,
+  ].join('\n')
+  const emailHref = `mailto:${HOTEL_CONTACT_EMAIL}?subject=${encodeURIComponent(`Solicitud de ${serviceLabels[form.servicio] ?? 'información'}`)}&body=${encodeURIComponent(emailBody)}`
 
   useEffect(() => {
     if (submission === 'closed') return undefined
     const closeOnEscape = (event) => {
-      if (event.key === 'Escape' && submission === 'sent') setSubmission('closed')
+      if (event.key === 'Escape') setSubmission('closed')
     }
     document.addEventListener('keydown', closeOnEscape)
     return () => document.removeEventListener('keydown', closeOnEscape)
@@ -97,7 +104,7 @@ export default function BookingWidget() {
 
   const submitForm = (event) => {
     event.preventDefault()
-    setSubmission('sending')
+    setSubmission('ready')
   }
 
   return (
@@ -160,7 +167,7 @@ export default function BookingWidget() {
 
           <div className="formulario__acciones">
             <button type="reset" className="btn btn--secundario">Limpiar</button>
-            <button type="submit" className="btn btn--primario">Enviar Mensaje</button>
+            <button type="submit" className="btn btn--primario">Preparar solicitud</button>
           </div>
         </fieldset>
       </form>
@@ -168,20 +175,13 @@ export default function BookingWidget() {
       {submission !== 'closed' && (
         <div className="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="submission-title">
           <div className="modal-card">
-            {submission === 'sending' ? (
-              <div className="modal-estado" aria-live="polite">
-                <div className="spinner" aria-hidden="true" />
-                <h3 id="submission-title" className="modal__titulo">Enviando solicitud...</h3>
-                <p className="modal__texto">Por favor espera un momento mientras procesamos tus datos.</p>
-              </div>
-            ) : (
-              <div className="modal-estado">
-                <div className="modal__icono-exito"><i className="fa-solid fa-circle-check" aria-hidden="true" /></div>
-                <h3 id="submission-title" className="modal__titulo">¡Solicitud Enviada!</h3>
-                <p className="modal__texto">Hemos recibido tus datos correctamente. Un asesor se comunicará contigo muy pronto.</p>
-                <button type="button" className="btn btn--primario" onClick={() => setSubmission('closed')}>Aceptar</button>
-              </div>
-            )}
+            <div className="modal-estado" aria-live="polite">
+              <div className="modal__icono-exito"><i className="fa-solid fa-envelope" aria-hidden="true" /></div>
+              <h3 id="submission-title" className="modal__titulo">Solicitud lista para enviar</h3>
+              <p className="modal__texto">Se abrirá tu aplicación de correo con los datos preparados. El mensaje solo se envía cuando lo confirmes allí.</p>
+              <a className="btn btn--primario" href={emailHref}>Abrir aplicación de correo</a>
+              <button type="button" className="btn btn--secundario" onClick={() => setSubmission('closed')}>Volver al formulario</button>
+            </div>
           </div>
         </div>
       )}

@@ -272,12 +272,45 @@ a {
 }
 
 .seccion__ScrollFotos--track {
-  display: flex;
-  gap: 1.2rem;
+  display: block;
   overflow-x: auto;
   padding-bottom: 1rem;
   scrollbar-width: thin;
   scrollbar-color: #73168c #070926;
+}
+
+.gallery-loop {
+  display: flex;
+  width: max-content;
+  animation: gallery-scroll 36s linear infinite;
+}
+
+.gallery-loop__group {
+  display: flex;
+  gap: 1.2rem;
+  padding-right: 1.2rem;
+}
+
+.seccion__ScrollFotos--track:hover .gallery-loop,
+.seccion__ScrollFotos--track:focus-within .gallery-loop,
+.seccion__ScrollFotos--track.gallery-paused .gallery-loop {
+  animation-play-state: paused;
+}
+
+.seccion__ScrollFotos--track.gallery-reduced .gallery-loop {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-loop {
+    animation: none;
+  }
+}
+
+@keyframes gallery-scroll {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .seccion__Scrollfotos--imagen {
