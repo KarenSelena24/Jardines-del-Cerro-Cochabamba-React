@@ -1,0 +1,23 @@
+OK 1: catálogo remoto público: cuatro servicios
+OK 2: alta pública remota devuelve referencia
+OK 3: anónimo no lista solicitudes
+OK 4: UUID no permite lectura anónima
+OK 5: servidor remoto rechaza opciones inválidas
+OK 6: servidor remoto rechaza fecha pasada
+OK 7: tres sesiones Auth reales creadas con datos ficticios
+OK 8: cuenta sin rol no lee solicitud por UUID
+OK 9: cuenta sin rol no se asigna privilegios
+OK 10: recepción lee alta pública con estado pendiente
+OK 11: recepción modifica y vuelve a consultar cancelación
+OK 12: edición con versión antigua no modifica filas
+OK 13: recepción no desactiva en API remota
+OK 14: personal no modifica identificador
+OK 15: administración desactiva y consulta historial
+OK 16: administración reactiva solicitud
+OK 17: recepción no crea servicios
+OK 18: administración crea servicio remoto
+OK 19: servicio desactivado deja de aparecer al público
+OK 20: catálogo persiste edición y reactivación
+OK 21: administración no elimina físicamente desde API
+OK 22: cliente nuevo vuelve a consultar persistencia remota
+Limpieza de registros y usuarios ficticios completada.

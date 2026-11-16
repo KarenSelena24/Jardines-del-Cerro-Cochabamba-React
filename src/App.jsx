@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
-import './styles/legacy/index.css'
-import './styles/legacy/A.habitaciones.css'
-import './styles/legacy/B-restaurante.css'
-import './styles/legacy/C-actividades.css'
-import './styles/legacy/D-formulario.css'
+import './styles/site/index.css'
+import './styles/site/A.habitaciones.css'
+import './styles/site/B-restaurante.css'
+import './styles/site/C-actividades.css'
+import './styles/site/D-formulario.css'
 import './App.css'
+import StaffPage from './components/pages/StaffPage.jsx'
 import {
   ActivitiesPage,
   BookingPage,
@@ -15,6 +16,7 @@ import {
 } from './pages.jsx'
 
 const routes = {
+  '/personal': { component: StaffPage, title: 'Atención de solicitudes | Jardines del Cerro' },
   '/': { component: HomePage, title: 'Jardines del Cerro Hotel Boutique & Spa' },
   '/index.html': { component: HomePage, title: 'Jardines del Cerro Hotel Boutique & Spa' },
   '/habitaciones': { component: RoomsPage, title: 'Habitaciones & Suites | Jardines del Cerro' },

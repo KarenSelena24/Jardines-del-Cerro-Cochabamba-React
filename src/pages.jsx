@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react'
 import BookingWidget from './BookingWidget.jsx'
+import AmenityIcon from './components/AmenityIcon.jsx'
+import CatalogCard from './components/CatalogCard.jsx'
+import RoomCard from './components/RoomCard.jsx'
+import SiteFooter from './components/SiteFooter.jsx'
+import SiteHeader from './components/SiteHeader.jsx'
+import TabbedPanel from './components/TabbedPanel.jsx'
 import { HOTEL_CONTACT_EMAIL } from './data/contact.js'
 import { hotelAsset, sitePath } from './hotelAsset.js'
-import {
-	AmenityIcon,
-	CatalogCard,
-	RoomCard,
-	SiteFooter,
-	SiteHeader,
-	TabbedPanel,
-} from './components.jsx'
 
 const rooms = [
 	{
@@ -359,7 +357,7 @@ export function BookingPage() {
 			<SiteHeader />
 			<main className="contenedor-formulario">
 				<section className="formulario-seccion" aria-labelledby="formulario-titulo">
-					<SubpageHeading id="formulario-titulo" tagline="RESERVAS & CONSULTAS" title="Solicitud de Servicio" description="Ingresa tus datos a continuación para preparar un correo de consulta con tus datos." />
+					<SubpageHeading id="formulario-titulo" tagline="RESERVAS & CONSULTAS" title="Solicitud de Servicio" description="Envía una solicitud. Recepción revisará la disponibilidad antes de confirmar tu reserva." />
 					<BookingWidget />
 				</section>
 			</main>
