@@ -31,7 +31,7 @@ const routes = {
 
 function getCurrentPath() {
   const baseUrl = import.meta.env.BASE_URL
-  const hashPath = window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : ''
+  const hashPath = window.location.hash.startsWith('#/') ? window.location.hash.slice(1).split('?')[0] : ''
   const pathname = window.location.pathname.startsWith(baseUrl)
     ? `/${window.location.pathname.slice(baseUrl.length)}`
     : window.location.pathname
@@ -66,7 +66,7 @@ function App() {
       if (url.hash && !url.hash.startsWith('#/')) return
 
       const targetPath = url.hash.startsWith('#/')
-        ? url.hash.slice(1)
+        ? url.hash.slice(1).split('?')[0]
         : url.pathname.startsWith(import.meta.env.BASE_URL)
           ? `/${url.pathname.slice(import.meta.env.BASE_URL.length)}`
           : url.pathname

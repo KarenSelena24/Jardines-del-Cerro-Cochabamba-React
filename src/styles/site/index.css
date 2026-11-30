@@ -86,7 +86,7 @@ a {
 }
 
 .btn--whatsapp-header {
-  background-color: #25d366;
+  background-color: #136b3a;
   color: #ffffff;
   padding: 8px 16px;
   border-radius: 8px;
@@ -99,7 +99,7 @@ a {
 }
 
 .btn--whatsapp-header:hover {
-  background-color: #1da851;
+  background-color: #0e512c;
 }
 
 .nav__dialogo--contenedor {

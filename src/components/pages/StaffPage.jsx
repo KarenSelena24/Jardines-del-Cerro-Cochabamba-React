@@ -10,6 +10,8 @@ function RequestEditor({ item, services, admin, onSave, busy }) {
   const change = ({ target: { name, value, checked, type } }) => setDraft((old) => ({ ...old, [name]: type === 'checkbox' ? checked : value }))
   return <form className="formulario__card" onSubmit={(e) => { e.preventDefault(); onSave(item, Object.fromEntries(['nombre','telefono','correo','servicio_id','personas','horario','fecha','estado', ...(admin ? ['activo'] : [])].map((k) => [k,draft[k]]))) }}>
     <h2>{item.nombre}</h2><p>Referencia: {item.solicitud_id} · {item.activo ? 'Activa' : 'Desactivada'}</p>
+    {item.habitacion && <p>Habitación solicitada <strong>{item.habitacion}</strong></p>}
+    {item.fecha_salida && <p>Fecha de salida <strong>{item.fecha_salida}</strong></p>}
     <fieldset disabled={busy}><legend>Editar solicitud</legend><div className="formulario__grid">
       {['nombre','telefono','correo','fecha'].map((name) => <label key={name}>{name}<input className="campo__input" name={name} type={name === 'fecha' ? 'date' : name === 'correo' ? 'email' : 'text'} value={draft[name]} onChange={change} required maxLength={name === 'nombre' ? 160 : name === 'telefono' ? 32 : 254} /></label>)}
       <label>Servicio<select className="campo__input" value={draft.servicio_id} onChange={(e) => setDraft((old) => ({ ...old, servicio_id: e.target.value, personas: '', horario: '' }))}>{services.map((s) => <option key={s.servicio_id} value={s.servicio_id}>{s.nombre}{!s.activo && ' (inactivo)'}</option>)}</select></label>

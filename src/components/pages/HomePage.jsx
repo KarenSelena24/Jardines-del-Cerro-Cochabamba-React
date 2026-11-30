@@ -102,7 +102,7 @@ export default function HomePage() {
               <AmenityIcon icon="fa-solid fa-clock">Recepción 24/7</AmenityIcon>
             </div>
             <div className="hero__actions">
-              <a href={sitePath('/contacto')} className="btn btn--primario" aria-label="Reservar estancia en Cochabamba">Ver Disponibilidad y Tarifas</a>
+              <a href={sitePath('/contacto')} className="btn btn--primario">Consultar disponibilidad</a>
               <a href={`mailto:${HOTEL_CONTACT_EMAIL}?subject=${encodeURIComponent('Información sobre el hotel')}`} className="btn btn--secundario" aria-label="Contactar por correo"><i className="fa-solid fa-envelope" aria-hidden="true" /> Contactar por correo</a>
             </div>
           </div>
