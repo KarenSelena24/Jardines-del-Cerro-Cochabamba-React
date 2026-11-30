@@ -4,13 +4,13 @@
 }
 
 .page-home .hero__actions .btn--secundario {
-  background-color: #25d366;
+  background-color: var(--green-button-bg);
   color: #fff;
   border: 0;
 }
 
 .page-home .hero__actions .btn--secundario:hover {
-  background-color: #1da851;
+  background-color: var(--green-button-hover-bg);
 }
 
 .tabbed-panel {

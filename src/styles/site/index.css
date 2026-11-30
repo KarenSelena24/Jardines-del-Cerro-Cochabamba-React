@@ -85,8 +85,13 @@ a {
   background-color: #520f66;
 }
 
+:root {
+  --green-button-bg: #2b7b55;
+  --green-button-hover-bg: #246747;
+}
+
 .btn--whatsapp-header {
-  background-color: #136b3a;
+  background-color: var(--green-button-bg);
   color: #ffffff;
   padding: 8px 16px;
   border-radius: 8px;
@@ -99,7 +104,7 @@ a {
 }
 
 .btn--whatsapp-header:hover {
-  background-color: #0e512c;
+  background-color: var(--green-button-hover-bg);
 }
 
 .nav__dialogo--contenedor {
@@ -222,13 +227,13 @@ a {
 }
 
 .btn--secundario, .btn--whatsapp {
-  background-color: #25d366;
+  background-color: var(--green-button-bg);
   color: #ffffff;
   font-size: 1rem;
 }
 
 .btn--secundario:hover, .btn--whatsapp:hover {
-  background-color: #1da851;
+  background-color: var(--green-button-hover-bg);
   transform: translateY(-2px);
 }
 
