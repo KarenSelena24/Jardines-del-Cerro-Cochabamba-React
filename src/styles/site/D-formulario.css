@@ -280,6 +280,16 @@ header, footer {
   background-color: #520f66;
 }
 
+.campo__input[aria-invalid="true"] {
+  border-color: #ff9eae;
+}
+
+.campo__error {
+  margin: 0.35rem 0 0;
+  color: #ffb9c5;
+  font-size: 0.9rem;
+}
+
 .btn--secundario {
   background-color: transparent;
   color: #d1d5db;

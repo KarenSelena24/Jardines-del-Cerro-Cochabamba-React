@@ -23,6 +23,7 @@ export default function BookingWidget() {
   const service = services.find((item) => item.servicio_id === selectedService)
   const lodging = service?.clave === 'hospedaje'
   const today = boliviaDate.format()
+  const invalidCheckout = Boolean(lodging && form.fecha && form.salida && form.salida <= form.fecha)
 
   useEffect(() => {
     let active = true
@@ -41,12 +42,16 @@ export default function BookingWidget() {
   const submitForm = async (event) => {
     event.preventDefault()
     if (busy) return
+    if (invalidCheckout) {
+      event.currentTarget.elements.namedItem('salida')?.focus()
+      return
+    }
     setBusy(true); setError(''); setReceipt('')
     try {
       if (!form.fecha || form.fecha < boliviaDate.format()) {
         throw new Error('Elige la fecha de hoy o una posterior, según la hora de Bolivia.')
       }
-      if (lodging && (!form.salida || form.salida <= form.fecha)) {
+      if (lodging && !form.salida) {
         throw new Error('La fecha de salida debe ser posterior a la fecha de entrada.')
       }
       if (!service?.personas_opciones.includes(form.personas) || !service?.horario_opciones.includes(form.horario)) {
@@ -77,7 +82,30 @@ export default function BookingWidget() {
           <div className="campo"><label htmlFor="email" className="campo__label">Correo electrónico *</label><input className="campo__input" id="email" name="email" type="email" value={form.email} onChange={updateField} maxLength={254} required autoComplete="email" /></div>
           <FormSelect id="servicio" name="servicio" label="Tipo de servicio *" value={selectedService} placeholder="Selecciona un servicio…" options={services.map((s) => ({ value: s.servicio_id, label: s.nombre }))} onChange={updateField} />
           <div className="campo"><label htmlFor="fecha" className="campo__label">{lodging ? 'Fecha de entrada *' : 'Fecha solicitada *'}</label><input className="campo__input" id="fecha" name="fecha" type="date" min={today} value={form.fecha} onChange={updateField} required /></div>
-          {lodging && <div className="campo"><label htmlFor="salida" className="campo__label">Fecha de salida *</label><input className="campo__input" id="salida" name="salida" type="date" min={form.fecha || today} value={form.salida} onChange={updateField} required /></div>}
+          {lodging && (
+            <div className="campo">
+              <label htmlFor="salida" className="campo__label">Fecha de salida *</label>
+              <input
+                className="campo__input"
+                id="salida"
+                name="salida"
+                type="date"
+                min={form.fecha || today}
+                value={form.salida}
+                onChange={updateField}
+                aria-invalid={invalidCheckout || undefined}
+                aria-describedby={invalidCheckout ? 'salida-error' : undefined}
+                required
+              />
+              <div aria-live="polite">
+                {invalidCheckout && (
+                  <p className="campo__error" id="salida-error">
+                    Elige una fecha de salida posterior a la fecha de entrada.
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
           {service && <>
             <FormSelect id="personas" name="personas" label="Cantidad de personas *" value={form.personas} placeholder="Selecciona cantidad…" options={service.personas_opciones} onChange={updateField} />
             <FormSelect id="horario" name="horario" label="Horario *" value={form.horario} placeholder="Selecciona horario…" options={service.horario_opciones} onChange={updateField} />
